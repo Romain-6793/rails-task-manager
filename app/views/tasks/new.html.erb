@@ -1,0 +1,11 @@
+<div>
+<%# Here I developed because I couldn't make a "resource", so task_path was 
+expected... %>
+<%= form_with model: @task, url: list_path, method: :post do |f| %>
+  <%= f.label :title %>
+  <%= f.text_field :title %>
+  <%= f.label :details %>
+  <%= f.text_field :details %>
+  <%= f.submit %>
+<% end %>
+</div>

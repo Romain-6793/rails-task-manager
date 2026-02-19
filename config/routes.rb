@@ -7,4 +7,12 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  get "list", to: "tasks#index", as: :list
+  get "list/add", to: "tasks#new", as: :add
+  get "list/:id", to: "tasks#show", as: :task
+  get "list/:id/edit", to: "tasks#edit", as: :taskedit
+  post "list", to: "tasks#create"
+  patch "list/:id", to: "tasks#update"
+  delete "list/:id", to: "tasks#destroy"
+  patch "list/:id/toggle", to: "tasks#toggle", as: :toggle_task
 end

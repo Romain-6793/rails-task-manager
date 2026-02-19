@@ -1,0 +1,19 @@
+
+<div>
+<ol>
+    <% @tasks.each do |task|  %>
+    <li>
+        <%= link_to(task.title, task_path(task)) %>
+        <%= link_to("Update", taskedit_path(task)) %>
+        <%= link_to "Delete",
+            task_path(task),
+            data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}
+        %>
+        <%= button_to toggle_task_path(task), method: :patch do %>
+            <%= task.completed ? "✅" : "⬜" %>
+        <% end %>
+    </li>
+    <% end %>
+</ol>
+    <%= link_to("Add new task", add_path) %>
+</div>
